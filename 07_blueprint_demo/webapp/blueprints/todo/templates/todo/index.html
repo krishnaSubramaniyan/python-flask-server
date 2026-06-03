@@ -1,0 +1,12 @@
+{%extends "base.html" %}
+
+{%block title%}todo{%endblock%}
+
+{%block main%}
+<ul>
+    {% for todo in todos %}
+    <li>{{todo}}</li>
+    {%endfor%}
+</ul>
+<a href="{{url_for('todos.create_todo')}}">Create Todo</a>
+{%endblock%}

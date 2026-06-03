@@ -1,0 +1,68 @@
+{% extends "base.html" %}
+
+{% block title %} todo list {% endblock %}
+
+{% block styles %}
+<link rel="stylesheet" href="/css/todos.css">
+{% endblock %}
+
+{% block main %}
+{% if todos %}
+{% for todo in todos %}
+<p>
+    <button onclick="updateTaskStatus({{todo.tid}})">{{todo.taskstatus}}</button>
+    {{todo.taskname}}
+    <button onclick="deleteTask({{todo.tid}})">Delete</button>
+</p>
+{% endfor %}
+{% else %}
+<p>no todos</p>
+{% endif %}
+<br><br>
+
+<a href="{{url_for('auth.logout')}}">Logout</a>
+<br>
+<button id="addTaskbtn" >Add Task</button>
+<form action="{{url_for('todo.todo_list')}}" id="add_todo_form" method="post">
+    <input type="text" name="title" placeholder="Todo title" required>
+    <input type="submit" value="addTask" id="addTask" >
+</form>
+
+<script>
+
+    const btn = document.getElementById("addTaskbtn")
+
+    btn.addEventListener("click",()=>{
+        document.getElementById("add_todo_form").classList.toggle("AddTask")
+    })
+
+
+    function updateTaskStatus(tid){
+        fetch("{{url_for('todo.update_task_status',taskid=tid)}}"+tid, {
+            method: 'PATCH'
+        }).then((res)=>{
+            if(res.ok){
+                window.location.reload()
+            }else{
+                console.error('something went wrong');
+            }
+        }).catch((err)=>{
+            console.error('Error in Update Task Fetching',err);
+        })
+    }
+
+    function deleteTask(tid){
+        fetch("{{url_for('todo.delete_task',taskid=tid)}}"+tid, {
+            method: 'DELETE'
+        }).then((res)=>{
+            if(res.ok){
+                window.location.reload()
+            }else{
+                console.error('something went wrong');
+            }
+        }).catch((err)=>{
+            console.error('Error in Delete Fetch',err);
+        })
+    }
+</script>
+{% endblock %}

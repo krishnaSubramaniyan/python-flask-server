@@ -1,0 +1,11 @@
+{%extends 'base.html'%}
+
+{%block title%}signup{%endblock%}
+
+{%block main%}
+<form action="{{url_for('signup')}}" method="post">
+    <input type="email" name="username" placeholder="Enter Email ID" required><br>
+    <input type="password" name="password" placeholder="Enter Password" required><br>
+    <input type="submit" value="Signup">
+</form>
+{%endblock%}

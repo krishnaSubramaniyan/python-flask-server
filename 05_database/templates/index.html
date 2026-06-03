@@ -1,0 +1,9 @@
+{%extends 'base.html'%}
+{%block title%}database{%endblock%}
+
+{%block main%}
+<h1>database usage</h1>
+<a href="{{url_for('insert_person')}}">Insert</a>
+<br>
+<a href="{{url_for('view_person')}}">View</a>
+{%endblock%}

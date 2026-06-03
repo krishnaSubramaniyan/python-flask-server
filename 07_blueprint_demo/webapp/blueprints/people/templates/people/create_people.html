@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block title %}People{% endblock %}
+
+{%block main %}
+<form action="{{url_for('people.create_person')}}" method="post">
+  <input type="text" name="name" placeholder="Name" required><br>
+  <input type="number" name="age" min="18" max="70" placeholder="Age" required><br>
+  <input type="text" name="job" placeholder="Job" required><br>
+  <input type="submit">
+</form>
+{%endblock%}

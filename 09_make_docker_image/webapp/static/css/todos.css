@@ -1,0 +1,7 @@
+form{
+    visibility: hidden;
+}
+
+.AddTask{
+    visibility: visible;
+}

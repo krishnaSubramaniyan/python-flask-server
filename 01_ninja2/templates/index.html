@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+
+{%block title%} hello world {%endblock%}
+
+{%block main%}
+<h1>String Filters</h1>
+<p>{{ 'hello'|upper }}</p>
+<p>{{ 'hello'|lower }}</p>
+<p>{{ 'hello'|capitalize }}</p>
+<p>{{ 'hello'|replace('l','L') }}</p>
+
+<h2>Custom String Filter</h2>
+<h3>repater</h3>
+<p>{{'hello world '|repater(3)}}</p>
+<br>
+
+{%endblock%}

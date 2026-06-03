@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+
+{% block title%} {%endblock%}
+
+{%block css%}
+button{
+   display: inline;
+   color: white;
+   background-color: rgb(255 13 13 / 0.61);
+   padding:5px;
+   border: none;
+   border-radius: 5px;
+}
+{%endblock%}
+
+{% block main %}
+{% for person in persons %}
+<p>
+    {{person.pid}} | {{person.name}} | {{person.age}} | {{person.job}}
+    <button onclick="deletePerson({{person.pid}})">Delete</button>
+</p>
+{%endfor%}
+<a href="{{url_for('home')}}">back to home</a>
+
+<script>
+    function deletePerson(pid){
+        fetch("{{ url_for('delete_person',pid=pid) }}"+pid, {
+            method: 'DELETE'
+        }).then((response)=>{
+            if (response.ok){
+                window.location.reload();
+            }else{
+                console.error('Delete person with pid: ',pid);
+            }
+        }).catch((error)=>{
+            console.error("Error in Fetching",error);
+        })
+    }
+</script>
+{% endblock %}

@@ -1,0 +1,11 @@
+{%extends "base.html"%}
+{%block title%} create todo {%endblock%}
+{%block main%}
+<form action="{{url_for('todos.create_todo')}}" method="post">
+  <input type="text" name="title" placeholder="title" required ><br>
+  <textarea name="description" placeholder="description" required></textarea><br>
+  <input type="checkbox" name="done_status" id="status">
+  <label for="status">is done</label><br>
+  <input type="submit" value="create">
+</form>
+{%endblock%}

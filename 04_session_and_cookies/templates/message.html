@@ -1,0 +1,26 @@
+{%extends "./base.html"%}
+
+{%block title%}
+session and cookies
+{%endblock%}
+
+{%block main%}
+<p>{{message}}</p>
+
+<h3>session</h3>
+<a href="{{ url_for('set_session')}}">set session data</a>
+<br>
+<a href="{{ url_for('get_session')}}">get session data</a>
+<br>
+<a href="{{ url_for('clear_session')}}">clear session data</a>
+
+<h3>cookie</h3>
+<a href="{{ url_for('set_cookie')}}">set cookie</a>
+<br>
+<a href="{{ url_for('get_cookie')}}">get cookie</a>
+<br>
+<a href="{{ url_for('clear_cookie')}}">clear cookie</a>
+<br> 
+<a href="{{ url_for('expire_cookie')}}">expire cookie</a>
+<br>
+{%endblock%}

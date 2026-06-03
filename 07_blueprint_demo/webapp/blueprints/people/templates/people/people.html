@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block title %}People{% endblock %}
+
+{%block main %}
+<ul>
+    {% for person in people_list %}
+    <li>{{person}}</li>
+    {% endfor %}
+</ul>
+
+<a href="{{url_for('people.create_person')}}">Create Person</a>
+{%endblock%}
